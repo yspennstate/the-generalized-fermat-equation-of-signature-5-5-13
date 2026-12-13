@@ -1,0 +1,56 @@
+\\ Run with gp -fq weights.gp. Require WEIGHTS OK.
+default(parisizemax,"2G");
+default(nbthreads,1);
+P=x^26+22*x^13-4;
+B=1000000;
+M=66000000;
+scl=10^8;
+bins=4096;
+logfloor(z)=floor(2*scl*sum(j=0,11,z^(2*j+1)/(2*j+1)));
+ltab=vector(bins+1,i,logfloor((i-1)/(2*bins+i-1)));
+{logbox(q)=
+  my(k=logint(q,2),i=(q*bins)\(2^k)-bins+1);
+  [k*ltab[bins+1]+ltab[i],k*(ltab[bins+1]+2)+ltab[i+1]+2]
+}
+{weight(q)=
+  my(l=logbox(q),r=q,m=1,w=0);
+  while(r<=M,
+    if(q<=B,
+      w+=(4*l[1]*max(0,18*scl-m*l[2]))\(r+1),
+      w-=(4*l[2]*max(0,18*scl-m*l[1])+r)\(r+1)
+    );
+    m++;r*=q
+  );
+  w
+}
+{rootcount(p)=
+  my(u);
+  if(kronecker(5,p)!=1,return(0));
+  if(p%13!=1,return(2));
+  u=5*sqrt(Mod(5,p));
+  13*(((-11+u)^((p-1)/13)==1)+((-11-u)^((p-1)/13)==1))
+}
+{sumcheck()=
+  \\ The unique prime at 2 has norm 4. Count distinct factors over odd p.
+  my(d,q,c,pos=1,neg=0,mpos=weight(4),mneg=0);
+  forprime(p=3,8200,
+    d=factormod(if(p==5,x^13+1,P),p)[,1];
+    for(i=1,#d,
+      q=p^poldegree(d[i]);
+      if(q>M,next);
+      if(q<=B,pos++;mpos+=weight(q),neg++;mneg+=weight(q))
+    )
+  );
+  forprime(p=8201,M,
+    c=rootcount(p);
+    if(!c,next);
+    if(p<=B,pos+=c;mpos+=c*weight(p),neg+=c;mneg+=c*weight(p))
+  );
+  print([pos,neg,mpos,mneg,18*scl^2]);
+  if([pos,neg,mpos,mneg]!=[78557,3818066,4989194689448398106,-350263581943524575],
+    error("counts or sums"));
+  if(100*(mpos+mneg)<=2577*18*scl^2,error("bound"));
+  print("WEIGHTS OK")
+}
+sumcheck()
+quit
