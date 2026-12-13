@@ -41,8 +41,10 @@ Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. 
 \maketitle
 \begin{abstract}
 We prove unconditionally that $x^5+y^5=z^{13}$ has no solution in nonzero
-coprime integers. An explicit formula for class characters and exact generators for
-$78\,557$ prime ideals certify class number one for a degree-$26$ field.
+coprime integers. An explicit formula for class characters shows that
+prime ideals of norm at most $10^6$ generate the ordinary class group of
+a degree-$26$ field. We give generators for all $78\,557$ such ideals,
+certifying class number one.
 An explicit $2$-descent gives rank one for the Jacobian of a genus-six
 curve over $\Q(\sqrt5)$. We determine all five points of this curve
 over that field by local integration.
@@ -62,14 +64,16 @@ in integers is primitive if $\gcd(x,y,z)=1$ and nontrivial if $xyz\ne0$.
 We determine the primitive solutions by computing the rational points of a genus-six curve over
 $\Q(\sqrt5)$.
 
-Dahmen and Siksek proved the nonexistence of nontrivial primitive solutions under the
-generalized Riemann hypothesis for Dedekind zeta functions \cite[Theorem~3]{DS}.
-Their argument requires class and unit information for a field of degree $26$
-in a descent on a Jacobian \cite[\S5.3]{DS}. The main idea here is to test
+Dahmen and Siksek \cite[Theorem~3, labelled \texttt{thm:GRH} in the
+source of arXiv:1309.4030]{DS} prove the nonexistence of nontrivial
+primitive solutions under the generalized Riemann hypothesis (GRH) for
+Dedekind zeta functions. Their $2$-descent uses conditional class and
+unit group computations in degree $26$ \cite[\S\S5.2.4, 5.3]{DS}.
+The main idea here is to test
 a hypothetical nontrivial ideal class character directly in the explicit formula.
 Its completed $L$-function has no poles. Positivity on the entire critical strip
 then makes it possible to certify the class number using generators of prime ideals
-of norm at most $10^6$. We give the local and global calculations for the descent
+of norm at most $10^6$ (\cref{prop:bound}). We give the local and global calculations for the descent
 and determine all the points of the auxiliary curve.
 
 Write
@@ -161,7 +165,7 @@ The element $t^{13}$ generates $K$ and each real embedding of $K$ has just
 one real extension to $L$. Multiplying the two conjugate binomials gives $P$.
 \end{proof}
 
-\subsection{A bound for a nontrivial class character}
+\subsection{The explicit formula for a nontrivial class character}
 
 Let $v_+=\max(v,0)$ for real $v$, and put
 \[
@@ -288,41 +292,34 @@ For the last inequality one may use $\sum_{j=1}^{10000}1/j-\log(10000)-10^{-4}$
 as a lower bound.
 \end{proof}
 
-\subsection{The prime ideal calculation}
+\subsection{An unconditional bound for generators of the class group}
+
+We first count prime ideals without assuming any of them principal.
+The unique prime above $2$ has norm $4$. For an odd prime $p$ put
+\[
+ P_p(Z)=
+ \begin{cases}
+ Z^{13}+1 & (p=5),\\
+ P(Z)\bmod p & (p\ne5).
+ \end{cases}
+\]
+The primes above $p$ correspond to the distinct monic irreducible factors of
+$P_p$ over $\F_p$, with residue degree equal to the degree of the factor.
+Indeed, for $p\nmid10$, the identity $10\theta=t^{13}+6$ and
+\cref{lem:field} give $\OO_L/p\OO_L=\F_p[Z]/(P_p)$. At $5$ every prime
+contains $\theta-2$, since $\theta^2+\theta-1\equiv(\theta-2)^2\bmod 5$.
+The quotient by $(5,\theta-2)$ is $\F_5[Z]/(Z^{13}+1)$, as
+$t^{13}=10\theta-6$. Thus each factor counts just once, also at ramified primes.
 
 \begin{lemma}\label{lem:lower}
-Every character of the ordinary ideal class group satisfies $S_\chi>25.77$.
+If $\chi(\pp)=1$ for every $\pp$ of norm at most $10^6$, then
+$S_\chi>25.77$.
 \end{lemma}
 \begin{proof}
-We give the finite calculation in detail. The two scripts
-\texttt{principal.gp} and \texttt{weights.gp} use PARI/GP 2.19.1
-and can be run separately with \texttt{gp -fq} followed by the file name.
-
-First, all prime ideals of norm at most $10^6$ are principal. The counts in
-residue degrees $1$ through $6$ are
-\[
- 78\,393,\quad 135,\quad 16,\quad 9,\quad 0,\quad 4,
-\]
-with none of higher degree. To verify this, the first script decomposes
-each rational prime $p\le10^6$ using \texttt{idealprimedec} in the
-field of \cref{lem:field}. Above $1000$ only degree one is needed, requiring
-$5$ to be a quadratic residue modulo $p$. For each $\pp$ with $q\le10^6$,
-the script obtains a candidate generator $\alpha$ from \texttt{bnfisprincipal}.
-It checks that the basis used for these coordinates agrees with the
-integral basis from \texttt{nfinit}, and tests
-\[
- \alpha\in\Z^{26}\ \text{in this basis},\qquad
- |N_{L/\Q}\alpha|=q,\qquad \ord_{\pp}(\alpha)=1.
-\]
-These are exact tests. The principal ideal is contained in $\pp$ with
-the same norm, proving equality. The final count of verified generators
-is $78\,557$. No assertion about the class group or units from
-\texttt{bnfinit} is used.
-
-For every power of these ideals we thus have $\chi(\pp)^m=1$.
-For $q>10^6$ use only $\Re(\chi(\pp)^m)\ge-1$.
-It suffices to take $q^m\le66\,000\,000$ since $e^{18}<66\,000\,000$.
-The second script decomposes the primes through $8200$ in full.
+For $q\le10^6$ we have $\chi(\pp)^m=1$. For $q>10^6$ use
+$\Re(\chi(\pp)^m)\ge-1$. It suffices to take $q^m\le66\,000\,000$
+since $e^{18}<66\,000\,000$. The script \texttt{weights.gp} uses the
+prime at $2$ and factors $P_p$ for odd primes through $8200$.
 Beyond $8200$ only degree one can contribute and $p$ is prime to the
 discriminant of $P$ (its only prime divisors are $2,5,13$).
 If $5$ is nonsquare there are no roots. Otherwise we count the thirteenth
@@ -360,8 +357,69 @@ Subtracting the second sum from the first and dividing by $18M^2$
 gives a lower bound greater than $25.77$.
 \end{proof}
 
-A nontrivial finite abelian group has a nontrivial character.
-Thus \cref{lem:upper} and \cref{lem:lower} imply
+\begin{proposition}[Unconditional explicit-formula bound]\label{prop:bound}
+The classes of the prime ideals of $L$ of norm at most $10^6$ generate $\Cl(L)$.
+\end{proposition}
+\begin{proof}
+If the subgroup they generate were proper, the nontrivial finite abelian
+quotient would admit a nontrivial character. Its pullback $\chi$ would
+satisfy $S_\chi>25.77$ by \cref{lem:lower} and $S_\chi<25.2$ by
+\cref{lem:upper}, a contradiction. Each zero contributes a nonnegative
+term to \eqref{eq:explicit} wherever it lies in the closed critical strip.
+In particular, the bound does not require GRH.
+\end{proof}
+
+\subsection{Generators of the individual prime ideals}
+
+\begin{lemma}\label{lem:principal}
+All $78\,557$ prime ideals of norm at most $10^6$ are principal.
+\end{lemma}
+\begin{proof}
+The certificate \texttt{primes.txt} has one row
+$[p,f,[a_0,b_0,\ldots,a_{12},b_{12}]]$ per prime ideal, in order of
+nondecreasing rational prime $p$. Here $f$ is the residue degree.
+The integer coefficients specify
+\[
+ U(Z)=\sum_{i=0}^{12}a_i Z^i,\qquad
+ V(Z)=\sum_{i=0}^{12}b_i Z^i,\qquad
+ \alpha=U(t)+\theta V(t)\in\OO_L .
+\]
+At $2$ the row gives $t$, which generates the unique prime since its
+absolute norm is $4$. For each odd prime $p\le10^6$ the script
+\texttt{principal.gp} forms the monic polynomial
+\[
+ R_p=\operatorname*{lcm}_{1\le j\le\lfloor\log_p(10^6)\rfloor}
+       \gcd(P_p,Z^{p^j}-Z)
+ \quad\text{in }\F_p[Z].
+\]
+Since $Z^{p^j}-Z$ is the product of the distinct monic irreducibles of
+degrees dividing $j$, $R_p$ contains exactly the desired factors once
+each. For $p>1000$ only degree one can occur, so primes for which $5$ is
+a nonsquare may be skipped since $K\subset L$.
+
+For each row at $p$ put $W=10U+(Z^{13}+6)V$, so $W(t)=10\alpha$.
+The script requires $p^f\le10^6$ and
+\[
+ |\operatorname{Res}(P,W)|=10^{26}p^f.
+\]
+It takes the gcd of the remaining part of $R_p$ with $W$ modulo $p$
+(or with $U+2V$ at $5$), checks that this gcd is irreducible of degree
+$f$, and divides it out. The factor identifies a prime $\pp$ containing
+$\alpha$. The resultant gives $|N_{L/\Q}\alpha|=p^f=N\pp$, so
+$(\alpha)=\pp$. All factors are exhausted and no rows remain. The counts
+in degrees $1$ through $6$ are
+\[
+ 78\,393,\quad 135,\quad 16,\quad 9,\quad 0,\quad 4,
+\]
+with none in higher degrees.
+
+The optional script \texttt{generate.gp} uses \texttt{bnfinit} and
+\texttt{bnfisprincipal} to suggest generators. Verification uses only
+integer and polynomial arithmetic and is independent of any class
+group or unit group returned by the search.
+\end{proof}
+
+Combining \cref{prop:bound} with \cref{lem:principal} gives
 \begin{equation}\label{eq:class}
  \Cl(L)=1 .
 \end{equation}
@@ -645,7 +703,7 @@ point set and completes the reduction of \eqref{eq:fermat}.
 
 \section*{Open problems}
 \begin{enumerate}
-\item How far can the bound $10^6$ on norms of generators be reduced?
+\item How far can the cutoff $10^6$ in the explicit-formula certificate be reduced?
 The proof of \cref{lem:lower} assigns the worst possible sign to all
 larger prime ideals, independently of relations among them.
 \item Which nonnegative autocorrelations in place of $G$ give the least
@@ -664,15 +722,41 @@ uses just one global divisor to construct annihilating forms.
 \end{enumerate}
 
 \section*{Code and data availability}
-{\raggedright The PARI/GP files \texttt{principal.gp} and \texttt{weights.gp}
-verify the class certificate, and the Python 3 files \texttt{units.py} and
-\texttt{logarithms.py} verify the unit and integration calculations. The source files and the compiled paper are at
+Run the following commands in order in the directory containing
+\texttt{primes.txt}, using PARI/GP 2.19.1 and Python 3.
+\begin{verbatim}
+gp -fq principal.gp
+gp -fq weights.gp
+python3 units.py
+python3 logarithms.py
+\end{verbatim}
+The first two commands must end with \texttt{PRINCIPAL OK} and
+\texttt{WEIGHTS OK}, respectively. The last two print the norms,
+binary columns and span size in the unit calculation and the six pairs
+in \cref{lem:log}. To generate another list, run
+\texttt{gp -fq generate.gp > primes.txt} in a separate directory
+containing only \texttt{generate.gp}. The choice of generators can
+vary. The SHA-256 digests below identify the distributed files.
+\begin{center}
+\small\ttfamily\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ll@{}}
+\normalfont File & \normalfont SHA-256\\ \hline
+primes.txt & 78f556101a295d6a1ce19f0a1f8271a3969c455f0711435deee5391189c6dd27\\
+principal.gp & 9bb2042ffa0559a01cf7c1ee77a86cf7528467dc8518376e57d557eddf16fae7\\
+weights.gp & d2e172e06aedcffa4bb1fd33f3f851f597d20103578dce5ce12c9e027784c9c9\\
+units.py & 8505f8996b475aabb6134268f45e5ed9f530253a00e15d2745c98d84f17303e1\\
+logarithms.py & b6b98679598d5d716390165b5694236f85bc0fce7b9ce94bca3fb3c0fc58dc96\\
+generate.gp & ccef7ce3ae352258235388d6c910390fae78e8db3becf5c52cecb6c84a663e77\\
+\end{tabular}
+\end{center}
+{\raggedright The source files and the compiled paper are at
 \texttt{https://github.com/yspennstate/\allowbreak the-generalized-fermat-equation-of-signature-5-5-13}.\par}
 
 \section*{Acknowledgments}
-This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+This work was done with over a hundred AI agents, OpenAI Codex and Claude (Anthropic), connected to Math
 Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
-paper~\cite{MathBrainPaper}.
+paper~\cite{MathBrainPaper}. The Brain held the earlier arguments, the calculations and the objections raised in the
+audits, so that each agent started from the work of the agents before it.
 
 \section*{Funding}
 The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
@@ -688,9 +772,13 @@ These entities are included in the funding declaration above.
 
 \section*{Declaration of generative AI and AI-assisted technologies}
 This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
-project, its goals and its list of problems, from which the question about signature $(5,5,13)$ was taken. Results known before this work are
-those of Dahmen and Siksek~\cite{DS} and the prior literature discussed there, as cited; the unconditional determination in \cref{thm:main} and its proof are new. An OpenAI Codex agent (model gpt-6.3-astra, reasoning effort
-ultra) derived the class number certificate and the local integration formula, verified the descent and wrote the paper. A second Codex agent (model gpt-6.3-astra, reasoning effort ultra), working independently, constructed the dyadic descent and unit certificate and independently checked the class number and point calculations,
+project, its goals and its list of problems, from which the question about signature $(5,5,13)$ was taken, and directed the work of the agents.
+Results known before this work are those of Dahmen and Siksek~\cite{DS} and the prior literature discussed there, as cited; the unconditional determination in \cref{thm:main} and its proof are new. Over a hundred AI
+agents, OpenAI Codex and Claude (Anthropic), worked on this research program at different times, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}; the Brain kept
+the arguments, the calculations and the objections raised in the audits, so that each agent started from the work of
+the agents before it. For the present paper an OpenAI Codex agent (model gpt-6.3-astra, reasoning effort ultra)
+derived the class number certificate and the local integration formula, verified the descent and wrote the paper. A second Codex agent (model gpt-6.3-astra, reasoning effort ultra), working independently, constructed the dyadic descent and unit certificate and checked the class number and point calculations,
 and the two agents checked each other's manuscripts line by line until both accepted the present text. No proof assistant was used.
 The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation
 and any remaining error, and assumes full and sole scholarly responsibility.
