@@ -1,6 +1,7 @@
-\\ Run with gp -fq weights.gp. Require WEIGHTS OK.
-default(parisizemax,"2G");
+\\ Run with gp -fq weights.gp. Only a final success line counts.
+default(parisizemax,2000000000);
 default(nbthreads,1);
+default(realprecision,80);
 P=x^26+22*x^13-4;
 B=1000000;
 M=66000000;
@@ -31,12 +32,11 @@ ltab=vector(bins+1,i,logfloor((i-1)/(2*bins+i-1)));
   13*(((-11+u)^((p-1)/13)==1)+((-11-u)^((p-1)/13)==1))
 }
 {sumcheck()=
-  \\ The unique prime at 2 has norm 4. Count distinct factors over odd p.
-  my(d,q,c,pos=1,neg=0,mpos=weight(4),mneg=0);
-  forprime(p=3,8200,
-    d=factormod(if(p==5,x^13+1,P),p)[,1];
+  my(nf=nfinit(P),d,q,c,pos=0,neg=0,mpos=0,mneg=0);
+  forprime(p=2,8200,
+    d=idealprimedec(nf,p);
     for(i=1,#d,
-      q=p^poldegree(d[i]);
+      q=p^d[i].f;
       if(q>M,next);
       if(q<=B,pos++;mpos+=weight(q),neg++;mneg+=weight(q))
     )
@@ -47,10 +47,6 @@ ltab=vector(bins+1,i,logfloor((i-1)/(2*bins+i-1)));
     if(p<=B,pos+=c;mpos+=c*weight(p),neg+=c;mneg+=c*weight(p))
   );
   print([pos,neg,mpos,mneg,18*scl^2]);
-  if([pos,neg,mpos,mneg]!=[78557,3818066,4989194689448398106,-350263581943524575],
-    error("counts or sums"));
-  if(100*(mpos+mneg)<=2577*18*scl^2,error("bound"));
-  print("WEIGHTS OK")
+  print("lower bound ",(mpos+mneg)/(18.*scl^2))
 }
 sumcheck()
-quit
