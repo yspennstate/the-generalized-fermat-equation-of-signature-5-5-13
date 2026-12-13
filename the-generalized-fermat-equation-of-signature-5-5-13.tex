@@ -1,0 +1,719 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+  \def\lemname{Lemma}\def\thmname{Theorem}\def\propname{Proposition}
+  \providecommand{\cref}[1]{\typedref#1\relax}
+  \def\typedref#1:#2\relax{\csname #1name\endcsname~\ref{#1:#2}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\vp}{\varpi}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\divi}{\operatorname{div}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{The generalized Fermat equation of signature $(5,5,13)$}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove unconditionally that $x^5+y^5=z^{13}$ has no solution in nonzero
+coprime integers. An explicit formula for class characters and exact generators for
+$78\,557$ prime ideals certify class number one for a degree-$26$ field.
+An explicit $2$-descent gives rank one for the Jacobian of a genus-six
+curve over $\Q(\sqrt5)$. We determine all five points of this curve
+over that field by local integration.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} Primary 11D41, secondary 11G30, 11R29, 11Y40.
+
+\noindent\textit{Keywords.} Generalized Fermat equation, ideal class group, explicit formula,
+$2$-descent, Chabauty--Coleman method.
+
+\section{Introduction}
+A solution of
+\begin{equation}\label{eq:fermat}
+ x^5+y^5=z^{13}
+\end{equation}
+in integers is primitive if $\gcd(x,y,z)=1$ and nontrivial if $xyz\ne0$.
+We determine the primitive solutions by computing the rational points of a genus-six curve over
+$\Q(\sqrt5)$.
+
+Dahmen and Siksek proved the nonexistence of nontrivial primitive solutions under the
+generalized Riemann hypothesis for Dedekind zeta functions \cite[Theorem~3]{DS}.
+Their argument requires class and unit information for a field of degree $26$
+in a descent on a Jacobian \cite[\S5.3]{DS}. The main idea here is to test
+a hypothetical nontrivial ideal class character directly in the explicit formula.
+Its completed $L$-function has no poles. Positivity on the entire critical strip
+then makes it possible to certify the class number using generators of prime ideals
+of norm at most $10^6$. We give the local and global calculations for the descent
+and determine all the points of the auxiliary curve.
+
+Write
+\[
+ \vp=\sqrt5,\qquad K=\Q(\vp),\qquad
+ \theta=(\vp-1)/2,\qquad \phi=1+\theta,\qquad u=\phi^3=2+\vp .
+\]
+Thus $\phi\theta=1$ and $u^2=1+4u$. Let $C$ be the smooth projective curve over
+$K$ with affine equation
+\begin{equation}\label{eq:curve}
+ Y^2=1+4uX^{13}.
+\end{equation}
+Write $\infty$ for its unique point at infinity and $J$ for its Jacobian.
+Put $b=2\phi^{-5}=-11+5\vp$ and $L=K(t)$ with $t^{13}=b$.
+
+\begin{theorem}\label{thm:main}
+The ordinary ideal class group of $L$ is trivial. Moreover
+\[
+ \rank J(K)=\dim_{\F_2}\Sel^{(2)}(J/K)=1,\qquad
+ C(K)=\{\infty,(0,\pm1),(1,\pm u)\}.
+\]
+Every primitive integer solution of \eqref{eq:fermat} has $xyz=0$.
+\end{theorem}
+
+The curve is $C_{13,1}$ of \cite[\S5.2]{DS}.
+We first explain how the last assertion follows from the point set. Next
+we give the class number certificate, compute the $2$-Selmer group and finish
+the point calculation by local integration.
+
+For the wider context see Ratcliffe and Grechuk \cite[Table~1]{RG}.
+The numerical argument at the end of \cite[Corollary~2]{BM} does not give
+the assertion for \eqref{eq:fermat}. Indeed the preceding bound concerns
+$q<p$. Even substituting $p=5$, $q=13$ formally gives
+$h=\lceil(p-1)/q\rceil+1=2$ there, and the inequality
+$2^{13}<3125^3\cdot13^{247/12}$ holds although
+$12>3\sqrt{5\log_2 5}$. Our proof uses the modular results of \cite{DS}.
+
+\section{Reduction to the curve}
+
+Suppose $x,y,z$ give a nontrivial primitive solution. They are pairwise coprime
+since a prime dividing two divides the third.
+Dahmen and Siksek \cite[Proposition~3.3]{DS} exclude $5\mid z$. Now $x+y$
+and $(x^5+y^5)/(x+y)$ are coprime, since the latter is congruent to $5x^4$
+modulo $x+y$. Thus $x+y=s^{13}$ for some nonzero integer $s$.
+Let $\zeta$ be a primitive fifth root of unity with $\zeta+\zeta^{-1}=\theta$.
+By \cite[Proposition~5.3]{DS}, applied with the prime $13$ in the range $(5,100)$ and $5\nmid z$,
+we have $x+\zeta y=\beta^{13}$ in $\Z[\zeta]$. Both propositions
+are unconditional, as specified also by the convention at the start of
+\cite[\S5]{DS}. Numbering here follows the arXiv text.
+
+Put $g=N_{\Q(\zeta)/K}\beta$ and let $g'$ be its conjugate. Taking norms gives
+\[
+ x^2+\theta xy+y^2=g^{13},\qquad
+ x^2-\phi xy+y^2=(g')^{13}.
+\]
+Thus $s^{26}-\phi g^{13}+\theta(g')^{13}=0$. Since $\phi/\theta^2=u$,
+\[
+ X=\frac{s^2g}{(g')^2},\qquad
+ Y=\frac{s^{26}+\phi g^{13}}{\theta(g')^{13}}
+\]
+satisfy \eqref{eq:curve}, by subtracting the squares of the sum and
+difference of $s^{26}$ and $\phi g^{13}$. Here $X$ is finite and nonzero.
+The point set in \cref{thm:main} therefore gives $X=1$.
+Conjugating $s^2g=(g')^2$ and dividing shows $(g/g')^3=1$,
+so $g=g'$ since $K$ is real. Subtraction gives $(\theta+\phi)xy=0$,
+a contradiction.
+
+\section{The class number}
+
+\begin{lemma}\label{lem:field}
+The field $L$ has defining polynomial $P(Z)=Z^{26}+22Z^{13}-4$ over $\Q$,
+signature $(2,12)$ and ring of integers $\OO_L=\Z[\theta,t]$. Its absolute
+discriminant is
+\begin{equation}\label{eq:disc}
+ D=2^{24}5^{13}13^{26}.
+\end{equation}
+Both $2$ and $13$ have a single prime above them in $L$.
+\end{lemma}
+\begin{proof}
+We have $\OO_K=\Z[\theta]$, and $\theta^2+\theta-1=0$ shows that $2$ and
+$13$ are inert in $K$. The polynomial $Z^{13}-b$ is Eisenstein at $2$.
+At $13$ we have $b^{169}-b\equiv91\bmod169\OO_K$ by powering with
+$\vp^2=5$. Hence $(Z+b^{13})^{13}-b$ is Eisenstein there.
+A root of a local Eisenstein polynomial generates the ring of integers
+over the local base. Away from these two primes the polynomial discriminant
+is a unit. This proves the maximality assertion and gives relative discriminant
+$(13^{13}b^{12})$. Taking norms and using $N_{K/\Q}b=-4$ proves \eqref{eq:disc}.
+The element $t^{13}$ generates $K$ and each real embedding of $K$ has just
+one real extension to $L$. Multiplying the two conjugate binomials gives $P$.
+\end{proof}
+
+\subsection{A bound for a nontrivial class character}
+
+Let $v_+=\max(v,0)$ for real $v$, and put
+\[
+ G(x)=(1-|x|/18)_+,\qquad F(x)=\frac{G(x)}{\cosh(x/2)},\qquad
+ H(s)=\int_{\R}F(x)e^{(s-1/2)x}\,dx .
+\]
+For a character $\chi$ of $\Cl(L)$ write $\chi(\pp)$ for its value on the
+class of a prime ideal $\pp$. Define
+\begin{equation}\label{eq:sum}
+ S_\chi=\sum_{\pp}\sum_{m\ge1}
+ \frac{4\Re(\chi(\pp)^m)\log q}{q^m+1}G(m\log q),\qquad q=N\pp .
+\end{equation}
+
+\begin{lemma}\label{lem:upper}
+If $\chi$ is nontrivial, then $S_\chi<25.2$.
+\end{lemma}
+\begin{proof}
+We derive the explicit formula with the normalization used in \eqref{eq:sum}.
+Write $L(s,\chi)=\sum_{\mathfrak a}\chi(\mathfrak a)(N\mathfrak a)^{-s}$
+for the series over nonzero integral ideals in $\Re s>1$, and set
+\[
+ \Lambda_\chi(s)=D^{s/2}
+ \bigl(\pi^{-s/2}\Gamma(s/2)\bigr)^2
+ \bigl((2\pi)^{-s}\Gamma(s)\bigr)^{12}L(s,\chi).
+\]
+This completion is entire of order at most one and satisfies
+\begin{equation}\label{eq:fe}
+ \Lambda_\chi(s)=\chi(\mathfrak d)\Lambda_{\bar\chi}(1-s)
+\end{equation}
+for the different $\mathfrak d$ of $L$.
+
+Here are details of these analytic facts. For a class $c$ take an ideal
+$I$ of class $c^{-1}$ and let $B=(\sqrt D\,NI)^{-1/26}I$ in the
+archimedean space. With Lebesgue measure at real places and twice area
+at complex places, $B$ has covolume one. Its trace dual $B^\vee$ is the
+analogously normalized lattice of $(\mathfrak d I)^{-1}$.
+For positive coordinates $w_v$ indexed by the archimedean places, put
+$R=\prod_v w_v^{d_v}$ with $d_v=1$ or $2$ the local degree. Set
+\[
+ \Theta_B(w)=\sum_{\alpha\in B}\exp\left(-\pi\sum_v d_v |w_v\alpha_v|^2\right).
+\]
+Poisson summation gives $\Theta_B(w)=R^{-1}\Theta_{B^\vee}(1/w)$.
+Integrate $(\Theta_B(w)-1)R^s\prod_v dw_v/w_v$ over positive coordinates
+modulo the absolute values of units. In $\Re s>1$, unfolding over
+nonzero elements of $I$ modulo units yields the completed partial zeta
+series of $c$ times $|\mu(L)|/2^{14}$, where $\mu(L)$ denotes the roots of
+unity. Indeed, $\alpha\mapsto(\alpha)/I$ on these orbits parametrizes
+the integral ideals of $c$. Each coordinate integral contributes
+$\Gamma(d_vs/2)(\pi d_v)^{-d_vs/2}/2$ and the inverse $d_vs$ power
+of the absolute value of the scaled coordinate.
+
+Split at $R=1$ and invert the part with $R<1$ by Poisson summation.
+The terms from $R^{-1}-1$ are independent of $c$, so their sum weighted
+by $\chi(c)$ vanishes. The two remaining integrals on $R\ge1$ are exchanged
+by $s\mapsto1-s$ and $c\mapsto[\mathfrak d]c^{-1}$. The unit theorem gives
+a compact fundamental region in the norm-one directions. The theta
+remainders on this region scaled by $R^{1/26}$ are
+$O(\exp(-c_0R^{1/13}))$ for some $c_0>0$. The integrals therefore
+continue to entire functions with log maximum $O(r\log(r+2))$ on
+circles of large radius $r$, by comparison with a gamma integral.
+This gives \eqref{eq:fe} and the claimed growth. By the Euler product
+and \eqref{eq:fe} all zeros lie in $0\le\Re s\le1$.
+
+On both boundaries of this strip $\Re H(s)$ is the Fourier transform
+of $G$ at $\Im s$. It is nonnegative since $G$ is the autocorrelation
+of the indicator of an interval of length $18$, divided by $18$.
+Two integrations by parts on the smooth pieces, using continuity of $F$,
+give $H(s)=O((1+|\Im s|)^{-2})$ in bounded vertical strips. The minimum
+principle on expanding rectangles now gives $\Re H(s)\ge0$ throughout
+the critical strip.
+
+Shift the integral of $H(s)\Lambda_\chi'(s)/\Lambda_\chi(s)$, with measure
+$ds/(2\pi i)$, from $\Re s=2$ to $\Re s=-1$. By \eqref{eq:fe},
+$H(1-s)=H(s)$ and conjugation, the difference of the integrals equals
+twice the real part of the first. It is also the sum of $H(\rho)$ over
+the zeros with multiplicity. To justify the shift, Jensen's formula
+after removal of any zero at $0$ gives $O(R\log R)$ zeros to radius $R$.
+Choose heights in $[R,2R]$ avoiding the absolute ordinates of the zeros
+to radius $4R$ by at least $(\log R)^{-2}$. On the horizontal segments
+Hadamard factorization bounds the logarithmic derivative by
+$O(R\log^3 R)$, by summing $1/(s-\rho)+1/\rho$ over $0<|\rho|\le4R$.
+The remaining terms contribute $O(\log R)$ by dyadic summation.
+The horizontal integrals tend to zero and the zero sum converges absolutely.
+
+Fourier inversion gives
+$\int_{\Re s=2}H(s)e^{-sx}\,ds/(2\pi i)=e^{-x/2}F(x)$.
+For the gamma terms use $\psi=\Gamma'/\Gamma$ and
+\[
+ \psi(z)-\psi(w)=\int_0^\infty\frac{e^{-wt}-e^{-zt}}{1-e^{-t}}\,dt
+\]
+with $(z,w)=(s/2,1/4)$ and $(s,1/2)$, respectively. The integral of
+the absolute value is $O(\log(2+|s|))$ on the integration line, by
+splitting at $1/(1+|s|)$ and $1$, so we may interchange integrals.
+Changing $t=2x$ in the real-place terms and using
+$\psi(1/4)=-\gamma-\pi/2-3\log2$ and $\psi(1/2)=-\gamma-2\log2$,
+where $\gamma$ is Euler's constant, yields
+\begin{align}
+ 0\le\sum_\rho\Re H(\rho)
+ ={}&\log D-26(\log(8\pi)+\gamma)-\pi-S_\chi \notag\\
+ &+\int_0^\infty(1-F(x))
+ \left(\frac{26}{2\sinh(x/2)}+\frac{2}{2\cosh(x/2)}\right)dx .
+ \label{eq:explicit}
+\end{align}
+Here the Euler product contributes $-S_\chi$ since
+$e^{-x/2}/\cosh(x/2)=2/(e^x+1)$.
+
+With $G$ replaced by $1$, the integral in \eqref{eq:explicit} is
+$26\log2+2(\pi/2-1)$, by integrating $\csch v-2\csch(2v)$
+and $\sech v-\sech^2 v$ with $v=x/2$. Since $1-G(x)\le x/18$ for
+$x\ge0$, the additional contribution is at most
+\[
+ \frac1{18}\int_0^\infty x\left(\frac{26}{\sinh x}+
+ \frac{1}{\cosh^2(x/2)}\right)dx
+ =\frac{26\pi^2/4+4\log2}{18},
+\]
+by geometric expansion and integration by parts. Hence
+\[
+ S_\chi\le\log D-26(\log(4\pi)+\gamma)-2+
+ \frac{26\pi^2/4+4\log2}{18}<25.2 .
+\]
+It suffices to use $\log D<104.25$, $\log(4\pi)>2.53$,
+$3.14159<\pi<3.14160$, $\log 2<0.694$ and $\gamma>0.577$.
+For the last inequality one may use $\sum_{j=1}^{10000}1/j-\log(10000)-10^{-4}$
+as a lower bound.
+\end{proof}
+
+\subsection{The prime ideal calculation}
+
+\begin{lemma}\label{lem:lower}
+Every character of the ordinary ideal class group satisfies $S_\chi>25.77$.
+\end{lemma}
+\begin{proof}
+We give the finite calculation in detail. The two scripts
+\texttt{principal.gp} and \texttt{weights.gp} use PARI/GP 2.19.1
+and can be run separately with \texttt{gp -fq} followed by the file name.
+
+First, all prime ideals of norm at most $10^6$ are principal. The counts in
+residue degrees $1$ through $6$ are
+\[
+ 78\,393,\quad 135,\quad 16,\quad 9,\quad 0,\quad 4,
+\]
+with none of higher degree. To verify this, the first script decomposes
+each rational prime $p\le10^6$ using \texttt{idealprimedec} in the
+field of \cref{lem:field}. Above $1000$ only degree one is needed, requiring
+$5$ to be a quadratic residue modulo $p$. For each $\pp$ with $q\le10^6$,
+the script obtains a candidate generator $\alpha$ from \texttt{bnfisprincipal}.
+It checks that the basis used for these coordinates agrees with the
+integral basis from \texttt{nfinit}, and tests
+\[
+ \alpha\in\Z^{26}\ \text{in this basis},\qquad
+ |N_{L/\Q}\alpha|=q,\qquad \ord_{\pp}(\alpha)=1.
+\]
+These are exact tests. The principal ideal is contained in $\pp$ with
+the same norm, proving equality. The final count of verified generators
+is $78\,557$. No assertion about the class group or units from
+\texttt{bnfinit} is used.
+
+For every power of these ideals we thus have $\chi(\pp)^m=1$.
+For $q>10^6$ use only $\Re(\chi(\pp)^m)\ge-1$.
+It suffices to take $q^m\le66\,000\,000$ since $e^{18}<66\,000\,000$.
+The second script decomposes the primes through $8200$ in full.
+Beyond $8200$ only degree one can contribute and $p$ is prime to the
+discriminant of $P$ (its only prime divisors are $2,5,13$).
+If $5$ is nonsquare there are no roots. Otherwise we count the thirteenth
+roots of $-11\pm5\sqrt5$ in $\F_p$. Each sign gives one root if
+$13\nmid p-1$, and otherwise gives $13$ or $0$ roots according as
+the $(p-1)/13$ power equals $1$ or does not.
+
+The weights use integer bounds. Put $M=10^8$ and let $\ell\le M\log q\le h$.
+To find integer endpoints, take $q=2^k v$ with $1\le v<2$ and bracket $v$
+by adjacent multiples of $1/4096$. At each grid point $w$ in $[1,2]$,
+including the endpoint used for $\log 2$, put
+\[
+ z=\frac{w-1}{w+1},\qquad
+ a(w)=\left\lfloor 2M\sum_{j=0}^{11}\frac{z^{2j+1}}{2j+1}\right\rfloor .
+\]
+Then $a(w)\le M\log w\le a(w)+2$ since
+$2M(1/3)^{25}/(25(1-1/9))<1$. Add the corresponding bounds for
+$k\log 2$ and $\log v$ at this scale.
+
+The following table gives the two sums used for $18M^2 S_\chi$.
+Each weight is summed over every indicated ideal and every positive $m$
+with $q^m\le66\,000\,000$.
+\[
+\begin{array}{c|r|c|r}
+ q&\#\text{ ideals}&\text{weight}&\text{sum}\\ \hline
+ \le10^6 &78\,557&
+ \left\lfloor\frac{4\ell(18M-mh)_+}{q^m+1}\right\rfloor&
+ 4\,989\,194\,689\,448\,398\,106\\[5pt]
+ >10^6 &3\,818\,066&
+ \left\lceil\frac{4h(18M-m\ell)_+}{q^m+1}\right\rceil&
+ 350\,263\,581\,943\,524\,575
+\end{array}
+\]
+Subtracting the second sum from the first and dividing by $18M^2$
+gives a lower bound greater than $25.77$.
+\end{proof}
+
+A nontrivial finite abelian group has a nontrivial character.
+Thus \cref{lem:upper} and \cref{lem:lower} imply
+\begin{equation}\label{eq:class}
+ \Cl(L)=1 .
+\end{equation}
+
+\section{Descent at two}
+
+We give the details of the odd-degree hyperelliptic descent, including
+the local image needed here. Dahmen and Siksek describe the role of
+Stoll's algorithm in \cite[\S3.1]{DS}. We derive the maps used below.
+Set $h=\phi t^2$ for the rest of the proof. Then $h^{13}=4u$, and
+$r=-1/h$ is a root of $1+4uX^{13}$. Since $t=(h/\phi)^7/b$,
+$L=K(r)$. In particular the polynomial on the right of \eqref{eq:curve}
+is irreducible over $K$ and over the completion at $2$.
+
+\subsection{The Kummer homomorphism}
+
+For $F$ equal to $K$ or any of its completions let $L_F=F\otimes_K L$.
+Over an algebraic closure let $r_i$ be the thirteen roots, $W_i=(r_i,0)$,
+and $T_i=[W_i-\infty]$. By the divisors of $X-r_i$ and $Y$ the $T_i$
+are killed by $2$ and have sum zero. Any further relation would give,
+on taking complements if necessary, a function with divisor
+$\sum_{i\in I}W_i-|I|\infty$ for $1\le |I|\le6$. Such a function
+is a polynomial in $X$, since the affine coordinate ring consists of
+$A(X)+YB(X)$ for polynomials $A,B$, and the pole orders of $X,Y$ are
+$2,13$. But a polynomial in $X$ has even vanishing order at $W_i$.
+Thus the $T_i$ span $J[2]$, of dimension $12$ over $\F_2$.
+
+By the perfect Weil pairing, pairing with the $T_i$ identifies $J[2]$
+with the product-one subgroup of the thirteen copies of $\mu_2$ indexed
+by the roots. The product map splits by the diagonal since $13$ is odd.
+Shapiro's lemma and Kummer theory therefore give
+\begin{equation}\label{eq:kummer}
+ H^1(F,J[2])=
+ \ker\left(L_F^\times/L_F^{\times2}
+ \xrightarrow{\,N\,} F^\times/F^{\times2}\right).
+\end{equation}
+The Kummer injection from $J(F)/2J(F)$ to \eqref{eq:kummer}
+is multiplicative evaluation of $1-X/r=1+hX$ on degree-zero divisors
+disjoint from the $W_i$ and $\infty$, taking norms for closed points.
+Indeed, rational representatives exist since $\infty$ is rational,
+and one can move them off this finite set by weak approximation.
+For such a divisor $D_0$ choose a geometric divisor $E_0$ representing
+a half of its class, also disjoint from that set, and write
+$2E_0-D_0=\divi(g)$. For $f_i=1-X/r_i$ we have
+$\divi(f_i)=2(W_i-\infty)$. By Weil reciprocity
+$f_i(E_0)/g(W_i-\infty)$ is a square root of $f_i(D_0)$.
+The Galois coboundary of the tuple of square roots has component
+\[
+ \frac{f_i(\sigma E_0-E_0)}{(\sigma g/g)(W_i-\infty)} .
+\]
+This is the Weil pairing of the Kummer cocycle $[\sigma E_0-E_0]$
+with $T_i$, up to inversion, which is immaterial in $\mu_2$.
+
+The group $\Sel^{(2)}(J/K)$ consists of the global classes whose
+localizations belong to these local Kummer images at every place.
+Each such class has a representative in $\OO_L^\times$ positive at
+both real places. In fact the norm is a square, so the signs are
+positive since each real place of $K$ has just one real extension.
+Over $2$ and $13$ there is a unique prime with relative residue
+degree one, so the norm condition forces even valuations there.
+
+At any other finite place consider a closed point in a moved local
+divisor, with coordinates in its residue field $E$ finite over $F$.
+The roots $r_i$ are distinct units modulo the prime, and the splitting
+extension over $E$ is unramified by the unit discriminant of $Z^{13}-4u$.
+If $X$ has negative valuation then $2\ord(Y)=13\ord(X)$, so each
+$1-X/r_i$ has even valuation. For integral $X$ at most one such factor
+can have positive valuation, and their product is $Y^2$.
+Thus the valuations are even in each factor of $E\otimes_F L_F$.
+Taking norms preserves even valuations. Consequently the fractional
+ideal of any Selmer representative is the square of an ideal. By
+\eqref{eq:class} the latter is principal, giving the unit representative.
+
+\subsection{The dyadic image}
+
+\begin{lemma}\label{lem:dyadic}
+Every unit representing a Selmer class reduces to a square in
+$\OO_L/2=\F_4[t]/(t^{13})$.
+\end{lemma}
+\begin{proof}
+Write $F=K_2$ and $M=L_2$ for the completions, with valuation
+$v(t)=1$, $v(2)=13$ on $M$. We have $J(F)[2]=0$ since the roots form
+a single orbit and the only diagonal product-one tuple is trivial.
+Then $\dim_{\F_2} J(F)/2J(F)=12$. Indeed $J(F)$ is compact with
+an open subgroup isomorphic via the formal logarithm to an additive
+lattice of $\Z_2$-rank $6[F:\Q_2]=12$. Since multiplication by $2$
+is injective, the index of its image on the full group equals the
+index on this subgroup, by cancellation of the finite index of the subgroup.
+
+Take the unramified sextic extension $E/F$ with residue field $k$ of
+order $4^6$. Choose $\xi\in k^\times$ of order $13$ and $X\in\OO_E$
+lifting $\xi$. We have $[\F_4(\xi):\F_4]=6$ since $4$ has order
+$6$ modulo $13$. For any $A\in\OO_E$ there are points of $C(E)$
+above both $X$ and $X+2A$. Indeed, with $Z=(Y-1)/2$ the equation
+is $Z^2+Z=uX^{13}$. The right side reduces to $1$ at either
+argument, and the two roots in $\F_4$ are simple. Summing the difference
+of the points over $\Gal(E/F)$ gives the Kummer class represented by
+\[
+ w_A=N_{EM/M}\left(1+\frac{2Ah}{1+hX}\right).
+\]
+Here $M/F$ is totally ramified and $E/F$ unramified, so $EM/M$
+is unramified of degree six. Expanding the product modulo $4$ and
+then the geometric series modulo $2$ gives
+\begin{equation}\label{eq:trace}
+ \frac{w_A-1}{2}\equiv
+ \sum_{j=1}^6 \phi^j t^{2j}
+ \Tr_{k/\F_4}(\overline A\,\xi^{j-1})\pmod{2\OO_M}.
+\end{equation}
+Indeed $h=\phi t^2$ and $t^{13}=0$ in the residue ring modulo $2$.
+The coefficients range independently over $\F_4$ by nondegeneracy
+of the trace pairing and the basis $1,\xi,\ldots,\xi^5$.
+
+Products add the vectors in \eqref{eq:trace}. A nonzero vector with
+first nonzero coordinate $j$ gives a product $w$ with
+$v(w-1)=13+2j$, odd and less than $26$. Such a unit cannot be $z^2$.
+Otherwise $v(z-1)>0$, and $v(z^2-1)$ is twice $v(z-1)$ if the latter
+is less than $13$, and at least $26$ otherwise. Taking lifts $A$
+of an $\F_2$-basis of $k$ therefore gives twelve independent classes.
+They exhaust the local image. Each is represented by a unit congruent
+to $1$ modulo $2$. Any unit in their square classes differs from
+a product by a unit square, proving the lemma.
+\end{proof}
+
+\subsection{Unit certificate and rank}
+
+For a unit $U$ write $V$ for its reduction modulo $2$ and take
+$V'/V$ modulo $t^{12}$, with derivative in $t$. This is well-defined
+since differentiation takes $(t^{13})$ into $(t^{12})$. It is additive
+on products and zero on squares. Encode the coefficients
+$a_i+b_i\theta$ in $\F_4$ for even $i$ as
+\[
+ d(U)=\sum_{i=0,2,\ldots,10}(a_i+2b_i)2^i,\qquad
+ a_i,b_i\in\{0,1\},
+\]
+with addition on binary digits modulo two.
+
+The file \texttt{units.py} gives eleven elements $U_1,\ldots,U_{11}$
+in the basis $t^j,\theta t^j$ for $0\le j\le12$.
+For each element the script forms the multiplication matrix using
+$\theta^2=1-\theta$ and $t^{13}=10\theta-6$. Its determinant is
+computed by fraction-free elimination. To compute $d$ the script
+solves $V(V'/V)=V'$ recursively in degrees $0$ through $11$, using
+$V(0)^{-1}=V(0)^2$ in $\F_4^\times$. The results in order are
+\begin{align*}
+ (N_{L/\Q}U_j)_j&=(-1,1,1,-1,1,1,1,-1,1,-1,-1),\\
+ (d(U_j))_j&=(890,1894,413,685,1756,2083,2800,2191,15,3423,361).
+\end{align*}
+The determinants certify that all eleven elements are units.
+The set of binary sums of subsets of the second row has cardinality
+$2048$, obtained by starting with $\{0\}$ and adjoining the translate
+by each successive column. This verifies independence.
+
+By the unit theorem $\OO_L^\times/\OO_L^{\times2}$ has dimension
+$2+12=14$, including the class of $-1$. The two real signs are
+independent on $-1,\phi$, whose derivatives vanish. The element
+$c=1+h$ has zero derivative modulo $2$ and relative norm $1+4u=u^2$,
+so it is a unit positive at both real places. It is nonsquare since
+at $(11,\theta-3,t-7)$ it reduces to $10$, a nonsquare in $\F_{11}$.
+The substitutions satisfy the two defining relations modulo $11$.
+Thus the eleven units together with $-1,\phi,c$ give a basis modulo
+squares. In particular they generate a subgroup of finite odd index
+by finite generation. The joint kernel of $d$ and the real sign
+bits is precisely the line generated by $c$.
+
+By \cref{lem:dyadic} and positivity, the Selmer group is contained
+in this line. Let $P_0=(1,u)$. The divisor $P_0-(0,1)$ has Kummer
+image $c$, and $\divi(Y-1)=13((0,1)-\infty)$. Hence
+$[P_0-\infty]$ has the same nonzero image. As $J(K)[2]=0$ by the
+single orbit of roots, the Mordell--Weil theorem gives
+\begin{equation}\label{eq:rank}
+ 1\le\rank J(K)=\dim_{\F_2}J(K)/2J(K)
+ \le\dim_{\F_2}\Sel^{(2)}(J/K)\le1 .
+\end{equation}
+In particular $[P_0-\infty]$ has infinite order.
+
+\section{All points over the quadratic field}
+
+Work over $K_\vp$ with $v(\vp)=1$ and $v(5)=2$. The odd-degree model
+has good reduction because $2,13,4u$ are units here. Set
+\[
+ T=X-1,\qquad f(T)=1+4u(1+T)^{13},\qquad
+ \omega_i=T^i\,dT/Y\quad(0\le i\le5).
+\]
+These forms give a basis of regular differentials.
+Using the abelian logarithm and the identification of differentials
+by Abel--Jacobi, as in \cite[\S2.1]{DS}, put
+\[
+ c_i=\log_J([P_0-\infty])(\omega_i).
+\]
+By \eqref{eq:rank}, a linear combination killing $[P_0-\infty]$
+kills all of $J(K)$.
+
+We recall why power series integration suffices here. On the kernel
+of reduction, including over finite extensions, integrate the invariant
+differentials in formal parameters with zero constant term. These forms
+are closed, and integration of a homogeneous term of degree $k-1$ by
+radial contraction divides by $k$. Thus the primitives converge on
+the open unit polydisk. They are additive by invariance, as is seen by
+differentiating the addition identity and evaluating at the origin.
+On the full local group take a multiple in the kernel of reduction
+and divide its logarithm by the multiplier. The reduction group is
+finite and additivity makes the result independent of this choice.
+In particular the logarithm kills torsion. For a difference of points
+in one residue disk, pullback by Abel--Jacobi now gives the integral
+of the local power series between their parameters.
+
+\begin{lemma}\label{lem:log}
+We have $v(c_0)=1$ and $v(c_i)=2$ for $1\le i\le5$.
+\end{lemma}
+\begin{proof}
+On the disk of $P_0$ let $Y(T)$ be the integral square-root series
+of $f(T)$ with constant term $u$. Its coefficients exist recursively
+since $2u$ is a unit. Put
+\begin{align*}
+ A&=T^{13}+4T^{12}+T^{11}+T^8+2T^7+2T^5+2T^3+3T+1,\\
+ B&=T^6+4T^5+4T^4+4T^3+3T^2+2,\\
+ H_0&=A^2-fB^2-T^{26}.
+\end{align*}
+Multiplication gives $\deg H_0\le25$ and $H_0\equiv0\pmod\vp$.
+Thus all roots $r_j$ of $T^{26}+H_0$, with multiplicity, have
+positive valuation. On the branch of $P_0$ the other factor $A-BY$
+is a unit since $A(0)=1$ and $B(0)u\equiv-1\pmod\vp$.
+Consequently $A+BY$ has its zeros at the points with these parameters
+on this branch, with the same multiplicities. Its sole pole is at
+infinity of order $26$. Taking logarithms of the divisor relation gives
+\begin{equation}\label{eq:power}
+ 26c_i=-\sum_{j=1}^{26}\int_0^{r_j}\frac{T^i\,dT}{Y(T)}
+ =[T^{-1}]\frac{T^i}{Y(T)}
+ \log\left(1+\frac{H_0}{T^{26}}\right),
+\end{equation}
+where brackets extract a coefficient. Indeed the logarithm as a series in
+$T^{-1}$ has coefficient $-\sum_j r_j^k/k$ at $T^{-k}$ for $k\ge1$.
+These coefficients tend to zero. In the expansion in $H_0/T^{26}$
+the term of order $m$ has coefficients of valuation at least
+$m-2v_5(m)$, with $v_5(5)=1$. This lower bound tends to infinity and
+is at least $3$ for $m\ge3$, justifying coefficient extraction and giving
+\begin{equation}\label{eq:trunc}
+ 26c_i\equiv [T^{51-i}]\frac{T^{26}H_0-H_0^2/2}{Y(T)}
+ \pmod{\vp^3}.
+\end{equation}
+For reproducibility, the six finite expressions on the right, evaluated
+modulo $25$ as pairs in the basis $1,\vp$, are
+\[
+ (5,13),\ (10,15),\ (10,20),\ (15,5),\ (15,20),\ (10,15).
+\]
+One obtains them by solving $Y^2=f$ and then $Y S=1$ recursively
+through degree $51$ in $(\Z/25)[\vp]/(\vp^2-5)$, as in
+\texttt{logarithms.py}. Only their reductions modulo $\vp^3$ are used.
+Since $26$ is a unit, \eqref{eq:trunc} proves the valuations.
+\end{proof}
+
+\begin{proof}[Completion of the proof of \cref{thm:main}]
+In the disk of $P_0$ use the annihilating differential
+$\omega_1-(c_1/c_5)\omega_5$, integral by \cref{lem:log}.
+Its primitive from $P_0$ starts with $T^2/(2u)$. For nonzero $T$
+with $v(T)\ge1$, the terms of degree $k\ge3$ have valuation at least
+$k v(T)-2v_5(k)>2v(T)$. Thus the primitive cannot vanish at another
+$K$-point. The hyperelliptic involution handles the opposite disk.
+
+On finite points of the special fibre over $\F_5$, the equation on
+coordinates becomes $Y^2=1+3X$ since $X^{13}=X$ there.
+The remaining residue points are $(0,\pm1)$, $(3,0)$ and $\infty$.
+The forms $\omega_i-(c_i/c_0)\omega_0$ for $i=1,5$ annihilate $J(K)$
+and reduce to $\omega_i$. For $i=1$ the reduction is nonzero at
+the remaining affine points, using $dX/Y=2dY/f'(T)$ at the branch
+point. For $i=5$ it is nonzero at infinity since $X$ and $Y$ have
+pole orders $2,13$ and $dX$ has pole order $3$.
+
+An integral differential nonvanishing at a residue point separates
+any two distinct $K_\vp$-points in that disk by integration. In a
+smooth parameter centered at the first point, the unit linear term
+of the primitive dominates since $k-2v_5(k)>1$ for $k\ge2$.
+The points $(0,\pm1)$ and $\infty$ already have global lifts.
+At $(3,0)$ Hensel's lemma gives a local Weierstrass point $W$.
+The class $[W-\infty]$ is killed by $2$ by the divisor of $X-X(W)$,
+so its logarithm vanishes. Thus there can be no other lift with
+vanishing integral against the indicated annihilator. The point $W$
+itself is excluded over $K$ by irreducibility. This proves the stated
+point set and completes the reduction of \eqref{eq:fermat}.
+\end{proof}
+
+\section*{Open problems}
+\begin{enumerate}
+\item How far can the bound $10^6$ on norms of generators be reduced?
+The proof of \cref{lem:lower} assigns the worst possible sign to all
+larger prime ideals, independently of relations among them.
+\item Which nonnegative autocorrelations in place of $G$ give the least
+cost for a prescribed field? Increasing the support reduces the integral
+penalty for the triangle but enlarges the prime sum.
+\item Can a comparable class certificate be given for the two degree-$33$
+fields in the descent for $(7,7,11)$ of \cite[\S5.1]{DS}?
+Their different discriminants and splitting patterns require new prime bounds.
+\item For which other odd prime exponents does a single unramified
+extension give the full local image as in \cref{lem:dyadic}?
+The argument uses the order of $4$ modulo $13$ to obtain a trace basis.
+\item Can one determine all $K$-points of $Y^2=1+4uX^\ell$
+for larger primes $\ell$ when
+the Jacobian has rank greater than one? The calculation in \eqref{eq:power}
+uses just one global divisor to construct annihilating forms.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\raggedright The PARI/GP files \texttt{principal.gp} and \texttt{weights.gp}
+verify the class certificate, and the Python 3 files \texttt{units.py} and
+\texttt{logarithms.py} verify the unit and integration calculations. The source files and the compiled paper are at
+\texttt{https://github.com/yspennstate/\allowbreak the-generalized-fermat-equation-of-signature-5-5-13}.\par}
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which the question about signature $(5,5,13)$ was taken. Results known before this work are
+those of Dahmen and Siksek~\cite{DS} and the prior literature discussed there, as cited; the unconditional determination in \cref{thm:main} and its proof are new. An OpenAI Codex agent (model gpt-6.3-astra, reasoning effort
+ultra) derived the class number certificate and the local integration formula, verified the descent and wrote the paper. A second Codex agent (model gpt-6.3-astra, reasoning effort ultra), working independently, constructed the dyadic descent and unit certificate and independently checked the class number and point calculations,
+and the two agents checked each other's manuscripts line by line until both accepted the present text. No proof assistant was used.
+The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation
+and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\bibitem[BM]{BM} B.~Bartolom\'e and P.~Mih\u{a}ilescu,
+\emph{Semilocal approximation for the Fermat-Catalan and further popular Diophantine norm equations},
+arXiv:2108.08572v3 (2022).
+
+\bibitem[DS]{DS} S.~R.~Dahmen and S.~Siksek,
+\emph{Perfect powers expressible as sums of two fifth or seventh powers},
+Acta Arith. 164 (2014), 65--100. DOI 10.4064/aa164-1-5.
+arXiv:1309.4030.
+
+\bibitem[RG]{RG} A.~Ratcliffe and B.~Grechuk,
+\emph{Generalised Fermat equation: a survey of solved cases},
+arXiv:2412.11933 (2024).
+
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
